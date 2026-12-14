@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="E3DPoseTrack research project page">
+  <meta name="description" content="E3DPoseTrack uses estimated 3D poses and joint pose-depth reasoning to maintain object identities through occlusion.">
   <meta name="citation_title" content="E3DPoseTrack: Joint Pose-Depth Reasoning for Occlusion-Aware Multi-Object Tracking">
-  <!-- Add author, publication, canonical URL, and social preview tags here. -->
-  <title>E3DPoseTrack</title>
+  <!-- Add author, publication, and social preview tags here. -->
+  <title>E3DPoseTrack: Joint Pose-Depth Reasoning for Occlusion-Aware Multi-Object Tracking</title>
+  <link rel="canonical" href="https://zhengpangzi.github.io/E3DPoseTrack-Page/">
   <link rel="stylesheet" href="static/css/bulma.min.css">
   <link rel="stylesheet" href="static/css/index.css">
   <link rel="stylesheet" href="static/css/scaffold.css">
@@ -91,11 +92,11 @@
                 Multi-object tracking (MOT) aims to localize targets and maintain their identities across video frames, but occlusion causes missed detections, distorted bounding boxes, and ambiguous associations.
                 Although estimated depth can distinguish overlapping targets, its reliability is limited by estimation noise.
                 Pose structure and local depth cues offer complementary constraints: pose guides local depth sampling, while depth relationships help determine whether sampled body parts belong to the same individual.
-                We propose <strong>E3DPoseTrack</strong>, which integrates joint pose-depth reasoning with <strong>estimated 3D poses</strong> for occlusion-aware tracking.
+                We propose <strong><span class="title-highlight">E3DPoseTrack</span></strong>, which integrates joint pose-depth reasoning with <strong>estimated 3D poses</strong> for occlusion-aware tracking.
                 Directed Occlusion Event (DOE) models occlusion direction and temporal evolution using spatial coverage and depth ordering.
                 Depth-Aware Pose Association (DPA) combines pose polygons and local depth cues to resolve ambiguous body-part ownership.
                 Occluded 3D Pose Prediction (O3P) augments 2D keypoints with estimated depth and predicts occluded body states from reliable historical poses to support identity recovery.
-                On the DanceTrack test set, E3DPoseTrack achieves <strong>66.5 HOTA</strong> and <strong>68.8 IDF1</strong>, improving upon the baseline by <strong>0.8</strong> and <strong>1.4</strong>, respectively.
+                On the DanceTrack test set, <span class="title-highlight">E3DPoseTrack</span> achieves <strong>66.5 HOTA</strong> and <strong>68.8 IDF1</strong>, improving upon the baseline by <strong>0.8</strong> and <strong>1.4</strong>, respectively.
                 On the MOT17 and MOT20 test sets, it improves HOTA by <strong>0.6</strong> on both and IDF1 by <strong>0.4</strong> and <strong>0.6</strong>, respectively.
                 These results support the effectiveness of joint pose-depth reasoning for maintaining identity continuity under occlusion.
               </p>
@@ -130,20 +131,18 @@
       <div class="container is-max-desktop">
         <h2 class="title is-3 has-text-centered">Visualization Results</h2>
         <figure class="paper-figure" id="fig-occlusion-cases">
-          <div class="occlusion-grid">
-            <figure class="visualization-example" id="fig-occlusion-group-crossing">
-              <a href="static/images/idsw1_cropped.pdf" aria-label="Occlusion and identity tracking during a group crossing (PDF)">
-                <img src="static/images/idsw1_cropped.png" alt="Occlusion and identity tracking during a group crossing" width="1600" height="609" loading="lazy" decoding="async">
-              </a>
-              <figcaption>(a) Crossing in a group.</figcaption>
-            </figure>
-            <figure class="visualization-example" id="fig-occlusion-close-overlap">
-              <a href="static/images/idsw2_cropped.pdf" aria-label="Occlusion and identity tracking during close overlap between dancers (PDF)">
-                <img src="static/images/idsw2_cropped.png" alt="Occlusion and identity tracking during close overlap between dancers" width="1600" height="611" loading="lazy" decoding="async">
-              </a>
-              <figcaption>(b) Close overlap between dancers.</figcaption>
-            </figure>
-          </div>
+          <figure class="visualization-example" id="fig-occlusion-group-crossing">
+            <a href="static/images/idsw1_cropped.pdf" aria-label="Occlusion and identity tracking during a group crossing (PDF)">
+              <img src="static/images/idsw1_cropped.png" alt="Occlusion and identity tracking during a group crossing" width="1600" height="609" loading="lazy" decoding="async">
+            </a>
+            <figcaption>(a) Crossing in a group.</figcaption>
+          </figure>
+          <figure class="visualization-example" id="fig-occlusion-close-overlap">
+            <a href="static/images/idsw2_cropped.pdf" aria-label="Occlusion and identity tracking during close overlap between dancers (PDF)">
+              <img src="static/images/idsw2_cropped.png" alt="Occlusion and identity tracking during close overlap between dancers" width="1600" height="611" loading="lazy" decoding="async">
+            </a>
+            <figcaption>(b) Close overlap between dancers.</figcaption>
+          </figure>
           <figcaption>
             Two occlusion cases, each with three sampled frames ordered from left to right.
             Yellow boxes in the top rows mark the baseline's changed IDs.
@@ -152,6 +151,13 @@
             Track IDs are assigned independently by each tracker.
           </figcaption>
         </figure>
+
+        <div class="abstract-intro mt-5">
+          <blockquote class="opening-quote">
+            <p><em>&ldquo;Only because I stand within these mountains.&rdquo;</em></p>
+            <footer>&mdash; Su Shi, Northern Song dynasty</footer>
+          </blockquote>
+        </div>
       </div>
     </section>
 
