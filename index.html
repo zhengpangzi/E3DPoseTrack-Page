@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="E3DPoseTrack research project page">
+  <meta name="citation_title" content="E3DPoseTrack: Joint Pose-Depth Reasoning for Occlusion-Aware Multi-Object Tracking">
+  <!-- Add author, publication, canonical URL, and social preview tags here. -->
+  <title>E3DPoseTrack</title>
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <link rel="stylesheet" href="static/css/scaffold.css">
+  <script defer src="particles.min.js"></script>
+  <script defer src="static/js/index.js"></script>
+</head>
+<body id="top">
+  <div id="particles-js" aria-hidden="true"></div>
+  <a class="scroll-to-top scaffold-top" href="#top" aria-label="Back to top" title="Back to top">
+    <span aria-hidden="true"></span>
+  </a>
+
+  <main id="main-content">
+    <nav class="toc-sidebar" id="toc-sidebar" aria-label="Page contents">
+      <div class="toc-header">Contents</div>
+      <ul class="toc-list">
+      <li><a href="#section-abstract" class="toc-link" data-section="section-abstract">Abstract</a></li>
+      <li><a href="#section-method" class="toc-link" data-section="section-method">Method</a></li>
+      <li><a href="#section-results" class="toc-link" data-section="section-results">Visualization Results</a></li>
+      </ul>
+      <div class="toc-progress" aria-hidden="true"><div class="toc-progress-bar" id="toc-progress-bar"></div></div>
+    </nav>
+
+    <section class="hero" aria-labelledby="project-title">
+      <div class="hero-body">
+        <div class="container is-max-desktop">
+          <div class="columns is-centered">
+            <div class="column has-text-centered">
+              <h1 id="project-title" class="title is-2 publication-title">
+                <span class="title-highlight">E3DPoseTrack</span>:
+                Joint Pose-Depth Reasoning for Occlusion-Aware Multi-Object Tracking
+              </h1>
+
+              <div class="project-byline">
+                <!-- Replace these sample author names and match each superscript to an institution below. -->
+                <div class="publication-authors author-names">
+                  <span class="author-block author-name">First Author<sup>1</sup></span>
+                  <span class="author-block author-name">Second Author<sup>1</sup></span>
+                  <span class="author-block author-name">Third Author<sup>2</sup></span>
+                </div>
+                <div class="publication-authors author-institutions">
+                  <span class="author-block"><sup>1</sup>Institution One</span>
+                  <span class="author-block"><sup>2</sup>Institution Two</span>
+                </div>
+
+                <!-- Add an href to each anchor when its URL is available. -->
+                <div class="publication-links project-resource-links" aria-label="Project resources">
+                  <!-- Resource icons from Font Awesome Free 5.15.1 (https://fontawesome.com/), CC BY 4.0, rasterized in white. -->
+                  <a class="external-link button is-normal is-rounded is-dark"><span class="icon is-small" aria-hidden="true"><img src="static/images/resource-icons/paper.png" width="16" height="16" alt=""></span><span>Paper</span></a>
+                  <a class="external-link button is-normal is-rounded is-dark"><span class="icon is-small" aria-hidden="true"><img src="static/images/resource-icons/code.png" width="16" height="16" alt=""></span><span>Code</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hero teaser" aria-label="Project teaser">
+      <div class="container is-max-desktop">
+        <div class="hero-body">
+          <video class="project-media" width="1664" height="520" controls playsinline autoplay muted preload="metadata" aria-label="E3DPoseTrack tracking teaser">
+            <source src="static/videos/test.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <section class="section hero" id="section-abstract">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column is-four-fifths">
+            <div class="abstract-intro">
+              <blockquote class="opening-quote">
+                <p><em>&ldquo;From the side, a whole range; from the end, a single peak.&rdquo;</em></p>
+                <footer>&mdash; Su Shi, Northern Song dynasty</footer>
+              </blockquote>
+            </div>
+            <h2 class="title is-3 has-text-centered">Abstract</h2>
+            <div class="content has-text-justified abstract-copy">
+              <p>
+                Multi-object tracking (MOT) aims to localize targets and maintain their identities across video frames, but occlusion causes missed detections, distorted bounding boxes, and ambiguous associations.
+                Although estimated depth can distinguish overlapping targets, its reliability is limited by estimation noise.
+                Pose structure and local depth cues offer complementary constraints: pose guides local depth sampling, while depth relationships help determine whether sampled body parts belong to the same individual.
+                We propose <strong>E3DPoseTrack</strong>, which integrates joint pose-depth reasoning with <strong>estimated 3D poses</strong> for occlusion-aware tracking.
+                Directed Occlusion Event (DOE) models occlusion direction and temporal evolution using spatial coverage and depth ordering.
+                Depth-Aware Pose Association (DPA) combines pose polygons and local depth cues to resolve ambiguous body-part ownership.
+                Occluded 3D Pose Prediction (O3P) augments 2D keypoints with estimated depth and predicts occluded body states from reliable historical poses to support identity recovery.
+                On the DanceTrack test set, E3DPoseTrack achieves <strong>66.5 HOTA</strong> and <strong>68.8 IDF1</strong>, improving upon the baseline by <strong>0.8</strong> and <strong>1.4</strong>, respectively.
+                On the MOT17 and MOT20 test sets, it improves HOTA by <strong>0.6</strong> on both and IDF1 by <strong>0.4</strong> and <strong>0.6</strong>, respectively.
+                These results support the effectiveness of joint pose-depth reasoning for maintaining identity continuity under occlusion.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section hero" id="section-method">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Method</h2>
+        <figure class="paper-figure" id="fig-pipeline">
+          <a href="static/images/pipeline_cropped.pdf" aria-label="E3DPoseTrack framework with current detections and track history (PDF)">
+            <img src="static/images/pipeline_cropped.png" alt="E3DPoseTrack framework with current detections and track history" width="2400" height="1298" loading="lazy" decoding="async">
+          </a>
+          <figcaption>
+            <strong>Overview of E3DPoseTrack.</strong>
+            The upper branch processes current-frame detections, while the lower branches additionally leverage track history to reason about occlusion and reappearance.
+            DOE estimates occlusion relations by combining spatial coverage, depth ordering, and visibility loss.
+            DPA examines which body supports each candidate association, helping distinguish overlapping individuals.
+            O3P predicts joint locations from reliable pre-occlusion observations and verifies pose continuity upon reappearance.
+            Together, these complementary cues support identity-consistent tracking through occlusions.
+            The image-side labels and 3D inset are schematic.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section hero" id="section-results">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Visualization Results</h2>
+        <figure class="paper-figure" id="fig-occlusion-cases">
+          <div class="occlusion-grid">
+            <figure class="visualization-example" id="fig-occlusion-group-crossing">
+              <a href="static/images/idsw1_cropped.pdf" aria-label="Occlusion and identity tracking during a group crossing (PDF)">
+                <img src="static/images/idsw1_cropped.png" alt="Occlusion and identity tracking during a group crossing" width="1600" height="609" loading="lazy" decoding="async">
+              </a>
+              <figcaption>(a) Crossing in a group.</figcaption>
+            </figure>
+            <figure class="visualization-example" id="fig-occlusion-close-overlap">
+              <a href="static/images/idsw2_cropped.pdf" aria-label="Occlusion and identity tracking during close overlap between dancers (PDF)">
+                <img src="static/images/idsw2_cropped.png" alt="Occlusion and identity tracking during close overlap between dancers" width="1600" height="611" loading="lazy" decoding="async">
+              </a>
+              <figcaption>(b) Close overlap between dancers.</figcaption>
+            </figure>
+          </div>
+          <figcaption>
+            Two occlusion cases, each with three sampled frames ordered from left to right.
+            Yellow boxes in the top rows mark the baseline's changed IDs.
+            Blue and red boxes in the bottom rows follow the highlighted dancers with E3DPoseTrack.
+            The 3D insets show clearer separation after the crossing in (a) and separation while the image boxes still overlap in (b).
+            Track IDs are assigned independently by each tracker.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column is-8 content">
+          Page adapted from the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page Template</a>.
+          Template adaptation licensed under <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
